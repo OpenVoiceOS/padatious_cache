@@ -37,11 +37,14 @@ Configuration()["secondary_langs"] = [
 ]
 
 # 2. Pipeline Hack: Force the use of the Padatious high-priority pipeline plugin
-Configuration()["intents"]["pipelines"] = ["ovos-padatious-pipeline-plugin-high"]
+# A value goes into the top key: a write into the nested dict is lost at the next
+# merge of the config files
+intents_conf = {**Configuration()["intents"],
+                "pipeline": ["ovos-padatious-pipeline-plugin-high"]}
 
 # 3. Pathing: Set the destination for the generated cache files
-cfg = Configuration()["intents"]["padatious"]
-cfg["intent_cache"] = f"{os.path.dirname(__file__)}/intent_cache"
+cfg = {**intents_conf.get("ovos-padatious-pipeline-plugin", {}),
+       "intent_cache": f"{os.path.dirname(os.path.abspath(__file__))}/intent_cache"}
 
 # Define the matrix of Padatious engine config variations.
 # We generate caches for every combination to support different user configs.
@@ -62,7 +65,8 @@ for opt in opts:
 
     # Inject specific engine options into the global configuration
     new_conf = {**cfg, **opt}
-    Configuration()["intents"]["ovos-padatious-pipeline-plugin"] = new_conf
+    Configuration()["intents"] = {**intents_conf,
+                                  "ovos-padatious-pipeline-plugin": new_conf}
 
     # Use FakeBus to avoid requiring a running messagebus-service (dbus/websocket)
     bus = FakeBus()
