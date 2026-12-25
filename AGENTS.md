@@ -34,5 +34,5 @@ python3 docs/check_examples.py
 
 - The script writes the model files. Do not edit them by hand.
 - The workflow commits with `git add -A`. Keep `venv/` in `.gitignore`.
-- A push to `dev` starts the workflow.
-- The committed models work only with `ovos-padatious` 1.x releases (`docs/cache-layout.md`).
+- A push to `dev` starts the workflow, unless GitHub has disabled it for inactivity.
+- The committed models are for `ovos-padatious` 1.4 releases, and releases from 2.0.5 do not use them (`docs/cache-layout.md`).

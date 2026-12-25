@@ -69,8 +69,9 @@ partial = {name: subs for name, subs in folders.items() if len(subs) < len(langs
 sentence = re.search(r"The folder `(\w+)` has models only for (.+)\.\n", layout)
 check("partial folder sentence", {sentence[1]: sorted(re.findall(r"`([\w-]+)`", sentence[2]))}, partial)
 
-check("suffix table", [[r[0], r[2]] for r in rows(page("docs/use-the-cache.md"), "| Setting |")],
-      [list(pair) for pair in SUFFIXES])
+# The first profile of gen_cache.py holds the default settings.
+check("settings table", rows(page("docs/use-the-cache.md"), "| Setting |"),
+      [[k, str(opts[0][k]).lower(), s] for k, s in SUFFIXES])
 
 for name in ("README.md", "docs/index.md"):
     text = page(name).replace("*", "")

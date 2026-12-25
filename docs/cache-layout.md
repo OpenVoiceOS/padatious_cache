@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: cache folders, languages, the files of one model, when Padatious reuses a model
-source: intent_cache*/, gen_cache.py; OpenVoiceOS/ovos-padatious-pipeline-plugin@1.4.3:ovos_padatious/training_manager.py, intent.py, simple_intent.py, opm.py
+source: intent_cache*/, gen_cache.py; OpenVoiceOS/ovos-padatious-pipeline-plugin@1.4.3:ovos_padatious/training_manager.py, intent.py, simple_intent.py, opm.py; the same repository@1.6.0a1:ovos_padatious/opm.py, @2.0.1a1:ovos_padatious/opm.py, @2.0.5a1:ovos_padatious/training_manager.py
 generated: no
 verify: python3 docs/check_examples.py
 see: use-the-cache.md, build-the-cache.md
@@ -70,14 +70,14 @@ With `domain_engine`, a folder also has one model for each skill. Padatious uses
 
 ## When Padatious reuses a model
 
-A 1.x release computes a hash from the sorted training lines of the intent and a fixed version value. It loads the model when `<name>.hash` holds the same hash. In other cases it trains the intent and writes the files again. The code is in [`training_manager.py`](https://github.com/OpenVoiceOS/ovos-padatious-pipeline-plugin/blob/1.4.3/ovos_padatious/training_manager.py).
+A 1.4 release computes a hash from the sorted training lines of the intent and a fixed version value. It loads the model when `<name>.hash` holds the same hash. In other cases it trains the intent and writes the files again. The code is in [`training_manager.py`](https://github.com/OpenVoiceOS/ovos-padatious-pipeline-plugin/blob/1.4.3/ovos_padatious/training_manager.py).
 
 So a model is reused only when these two items agree:
 
 - The skill identifier and the intent file name on your device.
-- The training lines of the intent. A different skill version or translation can change them.
+- The training lines of the intent. A different skill version, translation or Padatious release can change them. For example, releases before 1.6 remove the closing brace of a slot at the end of a sentence. Releases from 1.6 keep the brace and change each sentence to lower case.
 
-2.x releases put another value into the hash, so no model of this repository matches.
+Prereleases from 2.0.1 remove `.intent` from the intent name, so they look for other file names. Prereleases from 2.0.5 also put another value into the hash, so no model of this repository matches.
 
 The cache does not hold the exact-match patterns of Padatious. Padatious builds them at each start.
 

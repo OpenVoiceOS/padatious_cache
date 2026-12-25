@@ -12,13 +12,13 @@ This page shows which folder to copy and how to see that Padatious reuses the mo
 
 ## Check your release
 
-The models work with `ovos-padatious` 1.x releases. Run this command in the Python environment of OpenVoiceOS:
+The models are for `ovos-padatious` 1.4 releases. Run this command in the Python environment of OpenVoiceOS:
 
 ```bash
 uv pip show ovos-padatious
 ```
 
-A 2.x release does not use the models, so do not copy them for it.
+Prereleases from 1.6 to 2.0.0 reuse only a part of the models. Prereleases from 2.0.1 to 2.0.4 do not find most of them. Prereleases from 2.0.5 do not use them, so do not copy the models for those releases.
 
 ## Choose the folder
 
@@ -59,7 +59,7 @@ The default path is `~/.local/share/mycroft/intent_cache`. These settings change
 
 ## See that a model is reused
 
-Set the log level to `DEBUG`. Then read the log of `ovos-core`. A 1.x release writes these messages:
+Set the log level to `DEBUG`. Then read the log of `ovos-core`. A 1.4 release writes these messages:
 
 | Message | Meaning |
 |---|---|

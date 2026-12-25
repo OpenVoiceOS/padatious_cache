@@ -12,7 +12,13 @@ This repository holds trained [Padatious](https://github.com/OpenVoiceOS/ovos-pa
 
 ## Releases that use the models
 
-The models work with `ovos-padatious` 1.x releases. The stable channel of [ovos-releases](https://github.com/OpenVoiceOS/ovos-releases/blob/main/constraints-stable.txt) allows only 1.4 releases. `ovos-padatious` 2.x releases do not use the models. They train each intent again.
+The models are for `ovos-padatious` 1.4 releases. The stable channel of [ovos-releases](https://github.com/OpenVoiceOS/ovos-releases/blob/main/constraints-stable.txt) allows only these releases.
+
+Some prereleases reuse fewer models or none:
+
+- Prereleases from 1.6 to 2.0.0 prepare some training sentences in a different way. They reuse only a part of the models.
+- Prereleases from 2.0.1 to 2.0.4 remove `.intent` from each intent name. They do not find most of the models.
+- Prereleases from 2.0.5 do not use the models. They train each intent again.
 
 ## Install
 
