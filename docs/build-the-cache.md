@@ -47,7 +47,7 @@ The [`Update cache` workflow](../.github/workflows/generate_cache.yml) defines t
 
 GitHub disables a scheduled workflow in a public repository that has no activity for 60 days. The workflow then does not start until a maintainer enables it on the Actions page.
 
-It uses Python 3.11. It installs `ovos-core` and `ovos-padatious` with the alpha constraints of `ovos-releases`. Then it installs, with `--pre`, the skills in the [skill list](https://github.com/OpenVoiceOS/OpenVoiceOS/blob/main/lists/skills.list). It runs the script. When a file changed, it commits all changes as `Update intent_cache`. Then it pushes to `dev`.
+It uses Python 3.11. It installs `ovos-core` and `ovos-padatious` with the [alpha constraints](https://github.com/OpenVoiceOS/OpenVoiceOS/blob/main/constraints-alpha.txt) of OpenVoiceOS. Then it installs, with `--pre`, the skills in the [skill list](https://github.com/OpenVoiceOS/OpenVoiceOS/blob/main/lists/skills.list). It runs the script. When a file changed, it commits all changes as `Update intent_cache`. Then it pushes to `dev`.
 
 ## Run the script
 
@@ -65,8 +65,8 @@ The script reads the `mycroft.conf` of the machine and loads each skill of the e
 
 ## Limits
 
-- The script reads the `intents.padatious` section. If no `mycroft.conf` of the machine has that section, the script stops with a `KeyError`. The default `mycroft.conf` of `ovos-config` 2.3.11a2, the minimum of the alpha constraints, does not have it.
-- The alpha constraints require `ovos-padatious` 2.3.9a2 or later. Models that these releases write do not work with 1.x releases.
+- The script reads the `intents.padatious` section. If no `mycroft.conf` of the machine has that section, the script stops with a `KeyError`. The default `mycroft.conf` of the `ovos-config` prereleases that the alpha constraints allow does not have it. That file has an `intents.ovos-padatious-pipeline-plugin` section.
+- The alpha constraints install an `ovos-padatious` prerelease later than 2.0.5. Models that these releases write do not work with 1.x releases.
 
 ---
 [← Prev](cache-layout.md) · [Home](index.md)

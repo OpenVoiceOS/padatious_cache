@@ -12,7 +12,7 @@ This repository holds trained [Padatious](https://github.com/OpenVoiceOS/ovos-pa
 
 ## Releases that use the models
 
-The models are for `ovos-padatious` 1.4 releases. The stable channel of [ovos-releases](https://github.com/OpenVoiceOS/ovos-releases/blob/main/constraints-stable.txt) allows only these releases.
+The models are for `ovos-padatious` 1.4 releases. The [stable channel of OpenVoiceOS](https://github.com/OpenVoiceOS/OpenVoiceOS/blob/main/constraints-stable.txt) allows only these releases.
 
 Some prereleases reuse fewer models or none:
 
