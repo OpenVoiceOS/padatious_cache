@@ -8,6 +8,7 @@ This repository holds trained Padatious intent models, and the script and workfl
 |---|---|
 | `gen_cache.py` | Trains the models for each combination of `domain_engine`, `stem` and `cast_to_ascii` |
 | `.github/workflows/generate_cache.yml` | Runs the script, commits the models and pushes to `dev` |
+| `.github/workflows/docs.yml` | Runs `docs/check_examples.py` on pushes and pull requests to `dev` |
 | `intent_cache*/<lang>/` | Generated model files |
 | `docs/` | User and maintainer pages, with `check_examples.py` |
 | `renovate.json` | Renovate settings |
