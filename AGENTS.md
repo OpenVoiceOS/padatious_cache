@@ -8,7 +8,7 @@ This repository holds trained Padatious intent models, and the script and workfl
 |---|---|
 | `gen_cache.py` | Trains the models for each combination of `domain_engine`, `stem` and `cast_to_ascii` |
 | `.github/workflows/generate_cache.yml` | Runs the script, commits the models and pushes to `dev` |
-| `.github/workflows/docs.yml` | Runs `docs/check_examples.py` on pushes and pull requests to `dev` |
+| `.github/workflows/docs.yml` | Runs `docs/check_examples.py` on pull requests to `dev` and on pushes to `dev`, except the pushes of `generate_cache.yml` |
 | `intent_cache*/<lang>/` | Generated model files |
 | `docs/` | User and maintainer pages, with `check_examples.py` |
 | `renovate.json` | Renovate settings |
@@ -34,6 +34,6 @@ python3 docs/check_examples.py
 ## Rules
 
 - The script writes the model files. Do not edit them by hand.
-- The workflow commits with `git add -A`. Keep `venv/` in `.gitignore`.
-- A push to `dev` starts the workflow, unless GitHub has disabled it for inactivity.
+- `generate_cache.yml` commits with `git add -A`. Keep `venv/` in `.gitignore`.
+- A push to `dev` starts `generate_cache.yml`, unless GitHub has disabled it for inactivity.
 - The committed models are for `ovos-padatious` 1.4 releases, and releases from 2.0.5 do not use them (`docs/cache-layout.md`).
